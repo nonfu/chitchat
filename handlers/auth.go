@@ -51,7 +51,9 @@ func Authenticate(writer http.ResponseWriter, request *http.Request) {
         cookie := http.Cookie{
             Name:     "_cookie",
             Value:    session.Uuid,
+            Path:     "/",
             HttpOnly: true,
+            SameSite: http.SameSiteStrictMode,
         }
         http.SetCookie(writer, &cookie)
         http.Redirect(writer, request, "/", 302)
